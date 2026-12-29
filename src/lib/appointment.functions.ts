@@ -81,7 +81,7 @@ export const submitAppointmentRequest = createServerFn({ method: "POST" })
         ].filter(Boolean).join("\n"),
         ...(data.emailAddress ? { replyTo: data.emailAddress } : {}),
       },
-      { idempotencyKey: `appointment-${requestId}`, ...(apiKey ? { apiKey } : {}) },
+      { idempotencyKey: `appointment-${requestId}`, apiKey },
     );
 
     return { ok: true as const, ignored: false as const };
